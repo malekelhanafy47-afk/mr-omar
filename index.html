@@ -96,6 +96,27 @@ d2.className='msg';d2.innerHTML='<b>مالك AI:</b> جاري التفكير...'
 let ans = await smartAnswer(v);
 d2.innerHTML='<b>مالك AI:</b> '+ans.replace(/\n/g,'<br>');
 }
+  const VIP_CODES = {
+  "MALEK-DAY-1111": 1,
+  "MALEK-WEEK-2222": 7,
+  "MALEK-MONTH-3333": 30,
+  "MALEK-YEAR-4444": 365
+};
+function activateVip(){
+  let code = document.getElementById('vipCode').value.trim().toUpperCase();
+  if(VIP_CODES[code]){
+    let days = VIP_CODES[code];
+    let expire = Date.now() + days * 24 * 60 * 60 * 1000;
+    localStorage.setItem('vip_until', expire);
+    document.getElementById('vipMsg').innerText = "✅ اتفعل! عندك أسئلة غير محدودة لمدة " + days + " يوم";
+  } else {
+    document.getElementById('vipMsg').innerText = "❌ الكود غلط";
+  }
+}
+function isVip(){
+  let until = localStorage.getItem('vip_until');
+  return until && Date.now() < Number(until);
+  }
 </script>
 </body>
 </html>
