@@ -83,32 +83,32 @@ let text = await res.text();
 return text;
 }catch(e){ return "حصل مشكلة في النت، جرب تاني"; }
 }
-async function send(let today = new Date().toDateString();
-let savedDay = localStorage.getItem('ask_day');
-if(savedDay !== today){ localStorage.setItem('ask_day', today); localStorage.setItem('ask_count', '0'); }
-let count = Number(localStorage.getItem('ask_count') || 0);
-if(!isVip(let today = new Date().toDateString();
-let savedDay = localStorage.getItem('ask_day');
-if(savedDay !== today){ localStorage.setItem('ask_day', today); localStorage.setItem('ask_count', '0'); }
-let count = Number(localStorage.getItem('ask_count') || 0);
-if(!isVip() && count >= 3){
-  alert('خلصت الـ 3 أسئلة المجانية بتوع النهاردة 😅 فعل VIP عشان تكمل غير محدود');
-  return;
-}
-if(!isVip()){ localStorage.setItem('ask_count', String(count + 1)); }) && count >= 3){
-  (, String(count + 1)); }){
-let input=document.getElementById('q');
-let v=input.value.trim();
-if(!v) return;
-let msgs=document.getElementById('msgs');
-let d=document.createElement('div');
-d.className='msg';d.innerHTML='<b>انت:</b> '+v;msgs.appendChild(d);
-input.value='';
-let d2=document.createElement('div');
-d2.className='msg';d2.innerHTML='<b>مالك AI:</b> جاري التفكير...';msgs.appendChild(d2);
-let ans = await smartAnswer(v);
-d2.innerHTML='<b>مالك AI:</b> '+ans.replace(/\n/g,'<br>');
-}
+async function send(){
+  let today = new Date().toDateString();
+  let savedDay = localStorage.getItem('ask_day');
+  if(savedDay !== today){ localStorage.setItem('ask_day', today); localStorage.setItem('ask_count', '0'); }
+  let count = Number(localStorage.getItem('ask_count') || 0);
+  if(!isVip() && count >= 3){
+    alert('خلصت الـ 3 أسئلة المجانية بتوع النهاردة 😅 فعل VIP عشان تكمل غير محدود');
+    return;
+  }
+  if(!isVip()){ localStorage.setItem('ask_count', String(count + 1)); }
+  let input = document.getElementById('q');
+  let v = input.value.trim();
+  if(!v) return;
+  let msgs = document.getElementById('msgs');
+  let d = document.createElement('div');
+  d.className = 'msg';
+  d.innerHTML = '<b>انت:</b> ' + v;
+  msgs.appendChild(d);
+  input.value = '';
+  let d2 = document.createElement('div');
+  d2.className = 'msg';
+  d2.innerHTML = '<b>جاري التفكير...</b>';
+  msgs.appendChild(d2);
+  let ans = await smartAnswer(v);
+  d2.innerHTML = '<b>مالك AI:</b> ' + ans;
+  }
   const VIP_CODES = {
   "MALEK-DAY-1111": 1,
   "MALEK-WEEK-2222": 7,
